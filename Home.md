@@ -13,7 +13,7 @@ http://openchargealliance.org/
                 System.out.println(request);
                 // ... handle event
 
-                return null; // returning null means unsupported feature
+                return new ChangeAvailabilityConfirmation(AvailabilityStatus.Accepted);
             }
 
             @Override
