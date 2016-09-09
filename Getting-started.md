@@ -3,7 +3,7 @@ This section will try to everything you need to get a server/client up and runni
 
 ## OCPP version 1.6
 You can choose between SOAP or JSON websockets for communication.  
-I would recommend to check-out [OCPP 1.6](http://www.openchargealliance.org/protocols/ocpp/ocpp-16/).
+If you haven't done so, please check-out [OCPP 1.6](http://www.openchargealliance.org/protocols/ocpp/ocpp-16/).
 
 ### OCPP-J
 For examples on how to set up a client, please see:  
