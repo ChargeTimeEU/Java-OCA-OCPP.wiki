@@ -3,7 +3,7 @@ We want to keep classes simple and easy to understand. To help with this, we try
 ## Client
 Responsibilities:
 * Holds list of supported features.
-* 
+* Handles interaction with 3rd party.
 
 Collaborators:  
 * [Session](#session)
@@ -12,6 +12,7 @@ Collaborators:
 ## Server
 Responsibilities:
 * Holds list of supported features.
+* Handles interaction with 3rd party.
 
 Collaborators:  
 * [Session](#session)
