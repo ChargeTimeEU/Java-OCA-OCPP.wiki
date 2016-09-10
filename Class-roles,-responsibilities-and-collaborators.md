@@ -61,6 +61,20 @@ Responsibilities:
 
 Collaborators: - none -
 
+## Transmitter
+Implements [Radio](#radio)
+Responsibilities:
+* Establishes a connection to a server.
+
+Collaborators: - none -
+
+## Receiver
+Implements [Radio](#radio)
+Responsibilities:
+* Accepts request from a client.
+
+Collaborators: - none -
+
 ## Feature
 Responsibilities:
 * Describes Request and Confirmation types.
