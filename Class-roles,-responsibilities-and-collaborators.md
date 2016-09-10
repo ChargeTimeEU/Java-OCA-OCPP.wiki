@@ -1,8 +1,8 @@
 We want to keep classes simple and easy to understand. To help with this, we try to think of them as objects and analyze their roles, responsibilities and collaborators. There shouldn't be too many of them.
 
 ## Client
+Extends [FeatureHandler](#featureHandler)  
 Responsibilities:
-* Holds list of supported features.
 * Handles interaction with 3rd party.
 
 Collaborators:  
@@ -10,13 +10,19 @@ Collaborators:
 * [Feature](#feature)
 
 ## Server
+Extends [FeatureHandler](#featureHandler)  
 Responsibilities:
-* Holds list of supported features.
 * Handles interaction with 3rd party.
 
 Collaborators:  
 * [Session](#session)
 * [Feature](#feature)
+
+## FeatureHandler
+Responsibilities:
+* Holds list of supported features.
+
+Collaborators: - none -
 
 ## Listener
 Responsibilities:
