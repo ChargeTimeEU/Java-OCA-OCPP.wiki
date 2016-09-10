@@ -1,4 +1,3 @@
-# Class roles, responsibilities and collaborators
 We want to keep classes simple and easy to understand. To help with this, we try to think of them as objects and analyze their roles, responsibilities and collaborators. There shouldn't be too many of them.
 
 ## Client
