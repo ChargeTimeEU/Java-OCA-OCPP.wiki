@@ -62,14 +62,14 @@ Responsibilities:
 Collaborators: - none -
 
 ## Transmitter
-Implements [Radio](#radio)
+Implements [Radio](#radio)  
 Responsibilities:
 * Establishes a connection to a server.
 
 Collaborators: - none -
 
 ## Receiver
-Implements [Radio](#radio)
+Implements [Radio](#radio)  
 Responsibilities:
 * Accepts request from a client.
 
