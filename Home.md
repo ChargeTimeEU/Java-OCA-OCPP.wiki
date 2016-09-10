@@ -10,4 +10,5 @@ The structure is designed to easily switch protocol and format.
 
 ![Object diagram](https://github.com/ChargeTimeEU/Java-OCA-OCPP/blob/master/Object%20diagram.png)
 
+Please see [[Class roles, responsibilities and collaborators]] for more information on the entities from the diagram above.  
 All dependencies are injected so it's easy switch them out or mock them for tests.
