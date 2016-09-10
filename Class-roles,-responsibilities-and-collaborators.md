@@ -20,7 +20,7 @@ Collaborators:
 
 ## FeatureHandler
 Responsibilities:
-* Holds list of supported features.
+* Maintains list of supported features.
 
 Collaborators: - none -
 
