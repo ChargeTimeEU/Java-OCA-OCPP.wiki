@@ -50,6 +50,7 @@ Collaborators: - none -
 ## Communicator
 Responsibilities:
 * Transforms Request/Confirmation into protocol formatted data and vice versa.
+* Ensures transaction-relates requests are delivered in order.
 
 Collaborators:
 * [Radio](#radio)
