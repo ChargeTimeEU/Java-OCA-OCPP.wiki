@@ -13,7 +13,7 @@ For examples on how to set up a server, please see:
 [[Setting up v1.6 OCPP-J server]]
 
 ### OCPP-S
-For examples on how to set up a client, please see:
+For examples on how to set up a client, please see:  
 [[Setting up v1.6 OCPP-S client]]
 
 For examples on how to set up a server, please see:  
