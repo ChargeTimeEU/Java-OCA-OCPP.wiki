@@ -3,7 +3,7 @@ For version 1.6 OCPP-J (JSON) client.
 
 ## Instantiating client and connecting to server
         // The core profile is mandatory
-        core = new CoreProfile(new ClientCoreEventHandler() {
+        core = new ClientCoreProfile(new ClientCoreEventHandler() {
             @Override
             public ChangeAvailabilityConfirmation handleChangeAvailabilityRequest(ChangeAvailabilityRequest request) {
 
@@ -85,8 +85,8 @@ For version 1.6 OCPP-J (JSON) client.
                 return null; // returning null means unsupported feature
             }
         });
-        client = new JSONClient(core);
-        client.connect("ws://hostname:8887");
+        client = new JSONClient(core, "chargeboxIdentity");
+        client.connect("ws://hostname:8887", null);
 
 ## Sending request
         // Use the feature profile to help create event
