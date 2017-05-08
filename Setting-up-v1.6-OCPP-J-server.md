@@ -3,9 +3,9 @@ For version 1.6 OCPP-J (JSON) server.
 
 ## Instantiating a server
         // The core profile is mandatory
-        ServerCoreProfile core = new ServerCoreProfile(new ServerCoreEventHandler() {
+        core = new ServerCoreProfile(new ServerCoreEventHandler() {
             @Override
-            public AuthorizeConfirmation handleAuthorizeRequest(int sessionIndex, AuthorizeRequest request) {
+            public AuthorizeConfirmation handleAuthorizeRequest(UUID sessionIndex, AuthorizeRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -14,7 +14,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public BootNotificationConfirmation handleBootNotificationRequest(int sessionIndex, BootNotificationRequest request) {
+            public BootNotificationConfirmation handleBootNotificationRequest(UUID sessionIndex, BootNotificationRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -23,7 +23,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public DataTransferConfirmation handleDataTransferRequest(int sessionIndex, DataTransferRequest request) {
+            public DataTransferConfirmation handleDataTransferRequest(UUID sessionIndex, DataTransferRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -32,7 +32,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public HeartbeatConfirmation handleHeartbeatRequest(int sessionIndex, HeartbeatRequest request) {
+            public HeartbeatConfirmation handleHeartbeatRequest(UUID sessionIndex, HeartbeatRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -41,7 +41,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public MeterValuesConfirmation handleMeterValuesRequest(int sessionIndex, MeterValuesRequest request) {
+            public MeterValuesConfirmation handleMeterValuesRequest(UUID sessionIndex, MeterValuesRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -50,7 +50,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public StartTransactionConfirmation handleStartTransactionRequest(int sessionIndex, StartTransactionRequest request) {
+            public StartTransactionConfirmation handleStartTransactionRequest(UUID sessionIndex, StartTransactionRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -59,7 +59,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public StatusNotificationConfirmation handleStatusNotificationRequest(int sessionIndex, StatusNotificationRequest request) {
+            public StatusNotificationConfirmation handleStatusNotificationRequest(UUID sessionIndex, StatusNotificationRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -68,7 +68,7 @@ For version 1.6 OCPP-J (JSON) server.
             }
 
             @Override
-            public StopTransactionConfirmation handleStopTransactionRequest(int sessionIndex, StopTransactionRequest request) {
+            public StopTransactionConfirmation handleStopTransactionRequest(UUID sessionIndex, StopTransactionRequest request) {
 
                 System.out.println(request);
                 // ... handle event
@@ -81,26 +81,24 @@ For version 1.6 OCPP-J (JSON) server.
         server.open("localhost", 8887, new ServerEvents() {
 
             @Override
-            public void newSession(int sessionIndex) {
+            public void newSession(UUID sessionIndex, String identifier) {
 
                 // sessionIndex is used to send messages.
-                System.out.println("New session " + sessionIndex);
+                System.out.println("New session " + sessionIndex + ": " + identifier);
             }
 
             @Override
-            public void lostSession(int sessionIndex) {
+            public void lostSession(UUID sessionIndex) {
 
                 System.out.println("Session " + sessionIndex + " lost connection");
             }
         });
 
 ## Sending request
-    public void sendClearCacheRequest() throws Exception {
-
         // Use the feature profile to help create event
         ClearCacheRequest request = core.createClearCacheRequest();
 
+        UUID sessionIndex = null;
         // Server returns a promise which will be filled once it receives a confirmation.
         // Select the distination client with the sessionIndex integer.
         server.send(sessionIndex, request).whenComplete((confirmation, throwable) -> System.out.println(confirmation));
-    }
