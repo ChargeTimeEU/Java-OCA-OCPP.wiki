@@ -3,6 +3,7 @@ In order to create a secure channel, you have to provide the server with a certi
 
 The following code is taken from a Java-Websocket example:
 https://github.com/TooTallNate/Java-WebSocket/blob/master/src/main/example/SSLServerExample.java
+
 `   // load up the key store
 		String STORETYPE = "JKS";
 		String KEYSTORE = "keystore.jks";
@@ -25,6 +26,7 @@ https://github.com/TooTallNate/Java-WebSocket/blob/master/src/main/example/SSLSe
 Once you have the certificate as a SSLContext, you can enable WSS.
 
 I have modified the default example code to demonstrate (hightlighting the changed part with **bold**)
+
 `        server = new JSONServer(core);
         **server.enableWSS(sslContext)**
         server.open("localhost", 8887, new ServerEvents() {
