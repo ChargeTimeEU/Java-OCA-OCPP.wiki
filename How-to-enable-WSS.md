@@ -3,26 +3,26 @@ In order to create a secure channel, you have to provide the server with a certi
 
 The following code is taken from a Java-Websocket example:
 https://github.com/TooTallNate/Java-WebSocket/blob/master/src/main/example/SSLServerExample.java
-`
-// load up the key store
-String STORETYPE = "JKS";
-String KEYSTORE = "keystore.jks";
-String STOREPASSWORD = "storepassword";
-String KEYPASSWORD = "keypassword";
 
-KeyStore ks = KeyStore.getInstance( STORETYPE );
-File kf = new File( KEYSTORE );
-ks.load( new FileInputStream( kf ), STOREPASSWORD.toCharArray() );
+`// load up the key store`
+`String STORETYPE = "JKS";`
+`String KEYSTORE = "keystore.jks";`
+`String STOREPASSWORD = "storepassword";`
+`String KEYPASSWORD = "keypassword";`
 
-KeyManagerFactory kmf = KeyManagerFactory.getInstance( "SunX509" );
-kmf.init( ks, KEYPASSWORD.toCharArray() );
-TrustManagerFactory tmf = TrustManagerFactory.getInstance( "SunX509" );
-tmf.init( ks );
+`KeyStore ks = KeyStore.getInstance( STORETYPE );`
+`File kf = new File( KEYSTORE );`
+`ks.load( new FileInputStream( kf ), STOREPASSWORD.toCharArray() );`
 
-SSLContext sslContext = null;
-sslContext = SSLContext.getInstance( "TLS" );
-sslContext.init( kmf.getKeyManagers(), tmf.getTrustManagers(), null );
-`
+`KeyManagerFactory kmf = KeyManagerFactory.getInstance( "SunX509" );`
+`kmf.init( ks, KEYPASSWORD.toCharArray() );`
+`TrustManagerFactory tmf = TrustManagerFactory.getInstance( "SunX509" );`
+`tmf.init( ks );`
+
+`SSLContext sslContext = null;`
+`sslContext = SSLContext.getInstance( "TLS" );`
+`sslContext.init( kmf.getKeyManagers(), tmf.getTrustManagers(), null );`
+
 
 Once you have the certificate as a SSLContext, you can enable WSS.
 
