@@ -25,10 +25,10 @@ https://github.com/TooTallNate/Java-WebSocket/blob/master/src/main/example/SSLSe
 
 Once you have the certificate as a SSLContext, you can enable WSS.
 
-I have modified the default example code to demonstrate (hightlighting the changed part with **bold**)
+I have modified the default example code to demonstrate:
 
         server = new JSONServer(core);
-        **server.enableWSS(sslContext)**
+        server.enableWSS(sslContext); // Provide certificate to enable WSS
         server.open("localhost", 8887, new ServerEvents() {
 
             @Override
