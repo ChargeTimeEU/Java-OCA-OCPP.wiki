@@ -8,6 +8,7 @@ Some quick wins by doing this:
 * I can refactor the client/Server into more precise classes.
 * I change some bad design choices and better use dependency injection.
 * I transformed the JSONClient (and the like) into composite roots.
+* I can now restructure the project for the next OCPP version.
 
 ## What does this mean for you?
 This shouldn't effect you, if you only stick to the concrete types. Example:
