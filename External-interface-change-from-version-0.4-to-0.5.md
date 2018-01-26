@@ -46,4 +46,5 @@ If you need any help, then please don't hesitate to get in touch:
 * or create a issue here on github.
 
 I will do my very best to help.
- - Thomas Volden
+
+\- Thomas Volden
