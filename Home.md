@@ -12,3 +12,5 @@ The structure is designed to easily switch protocol and format.
 
 Please see [[Class roles, responsibilities and collaborators]] for more information on the entities from the diagram above.  
 All dependencies are injected so it's easy switch them out or mock them for tests.
+
+To avoid making the same mistakes as I have, please see [[Decisions]] I made, but more importantly understand the reason behind them.
