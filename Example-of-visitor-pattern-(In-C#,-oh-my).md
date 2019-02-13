@@ -289,7 +289,7 @@ interface IMessage {
 }
 ```
 
-This way I can get rid of the type check and the switch case, since the message type can identify it self. First I have to implement `Accept` method for all my message types. To do this, I'll change my message types from interfaces to abstract classes.
+This way I can get rid of the type check and the if statements, since the message type can identify it self. First I have to implement `Accept` method for all my message types. To do this, I'll change my message types from interfaces to abstract classes.
 
 ```csharp
 abstract class Request : IMessage {
@@ -496,6 +496,30 @@ class LogFormatter : IQueryVisitor<string> {
     }
 
     string VisitError(Error) {
+        var returnValue = null;
+        [...]
+        return returnValue;
+    }
+}
+```
+
+Or say something completely different, like a validator:
+
+```csharp
+class Validator : IQueryVisitor<bool> {
+    bool VisitRequest(Request) {
+        var returnValue = false;
+        [...]
+        return returnValue;
+    }
+
+    bool VisitConfirmation(Confirmation) {
+        var returnValue = false;
+        [...]
+        return returnValue;
+    }
+
+    bool VisitError(Error) {
         var returnValue = null;
         [...]
         return returnValue;
