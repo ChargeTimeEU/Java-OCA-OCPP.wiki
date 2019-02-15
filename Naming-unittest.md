@@ -1,3 +1,6 @@
+tl;dr Name your tests like this:  
+`[method]_[scenario]_[behavior]`
+
 Inspired/taken from the book [The art of unittesting](https://www.saxo.com/en/the-art-of-unit-testing_roy-osherove_paperback_9781617290893).
 
 Conventions for unit test names, makes it easier to read and understand what a test does.
